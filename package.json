@@ -1,0 +1,6 @@
+{
+  "name":"jang-db-guard","version":"0.1.0","private":true,
+  "description":"Offline DB operations and security posture review",
+  "engines":{"node":">=22"},
+  "scripts":{"test":"node --test *.test.js","build":"node build.js","demo":"node cli.js audit demo.json"}
+}

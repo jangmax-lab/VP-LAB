@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>JANG DB Guard · 통합 점검</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#13233b;--muted:#586b80;--line:#dce4ed;--teal:#007967;--blue:#164ad4;--soft:#f4f7fb;--mono:Consolas,'Liberation Mono',monospace}
+body{margin:0;background:var(--soft);color:var(--ink);font:14px/1.55 Arial,'Noto Sans CJK KR','Malgun Gothic',sans-serif;letter-spacing:-.025em}
+.wrap{width:min(1320px,92%);margin:auto}
+header{background:#101f35;color:white}
+header .wrap,.logo,nav,.local,.top,.actions,.tools,#filters,.row,.badge,footer,#strip,.stathead{display:flex;align-items:center}
+header .wrap{height:72px;gap:6%}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.04em;gap:6px;white-space:nowrap}
+.logo b{font-weight:500;letter-spacing:-.035em;color:#aebfd4}
+.logo svg{margin-right:5px}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit;background:white;border:1px solid #cfd9e5;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600}
+button:hover{background:#ecf2f9}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #40baa1}
+button:disabled{opacity:.5;cursor:default}
+nav{height:100%;gap:26px}
+nav button{border:none;border-radius:0;background:transparent;padding:0 5px;height:100%;color:#a7b8ce;border-bottom:3px solid transparent}
+nav button.on,nav button:hover{color:#fff;border-color:#42dbb4;background:transparent}
+.local{margin-left:auto;font-size:12px;color:#b6ccdc;gap:9px}
+i{display:inline-block;border-radius:50%;width:7px;height:7px;background:currentColor}
+.local i{color:#44dcb8;box-shadow:0 0 0 4px #25424c}
+.top{justify-content:space-between;padding:34px 0 22px;gap:14px;flex-wrap:wrap}
+.kicker{font:700 11px var(--mono);color:var(--teal);letter-spacing:.1em}
+h1,h2,h3,p{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:30px;letter-spacing:-.055em;margin-top:7px}
+h2{font-size:18px;letter-spacing:-.04em}
+.actions{gap:8px;flex-wrap:wrap}
+.actions span{font-size:17px;line-height:1;margin-right:5px}
+.solid,.solid:hover{background:#106c60;color:#fff;border-color:#106c60}
+.solid:hover{background:#075448}
+.overview{display:grid;grid-template-columns:1.15fr 1.45fr 1.4fr;gap:16px}
+.card,.list,aside,dialog{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 6px #20395904}
+.card{padding:21px 24px;min-height:169px}
+.card strong{font-size:15px}
+.stathead{justify-content:space-between}
+small,.hint,footer{color:var(--muted);font-size:12px}
+.ring{width:94px;height:94px;flex:none;border-radius:100%;display:grid;place-items:center}
+.ring b{display:grid;place-items:center;width:76px;height:76px;background:#fff;border-radius:50%;font:700 24px Arial}
+.pairs{display:flex;align-items:center;gap:21px;margin-top:13px}
+.pairs div+div{line-height:1.9}
+.num{font-size:28px;font-weight:700;letter-spacing:-.05em}
+.num em{font-size:14px;color:var(--muted);font-style:normal;font-weight:500;margin-left:4px}
+.bar{display:flex;height:10px;gap:3px;border-radius:4px;overflow:hidden;margin:15px auto 12px}
+.bar>div{background:var(--c)}
+.legend{display:flex;gap:7%;font-size:13px}
+.legend b{margin-left:5px;color:var(--ink);font-size:16px}
+.legend i{margin-right:6px;color:var(--c)}
+.l0{--c:#ce2846;--t:#ae1d39;--bg:#ffebee}.l1{--c:#f08a37;--t:#a24c09;--bg:#fff0df}.l2{--c:#e7bc3a;--t:#856002;--bg:#fff7d6}.l3{--c:#0b9f83;--t:#06725c;--bg:#def6ee}.l4{--c:#8a9bb4;--t:#51627a;--bg:#edf1f7}
+.assetbar{display:grid;grid-template-columns:1.2fr 1fr 25px;gap:9px;align-items:center;font-size:12px;margin-top:6px;font-family:var(--mono)}
+.assetbar>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.assetbar div{background:#edf2f7;height:7px;border-radius:4px;overflow:hidden}
+.assetbar div b{display:block;height:100%;background:#5572a1;border-radius:4px}
+.assetbar>b{text-align:right}
+#strip{margin:16px 0 22px;gap:12px;background:#e5f5f1;border:1px solid #c2e8df;border-radius:10px;padding:11px 18px;color:#105e54;font-size:13px}
+#strip button{margin-left:auto;color:var(--teal);background:none;border:0;white-space:nowrap;padding:4px 0}
+.board{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(310px,1fr);gap:16px;align-items:start}
+.list{overflow:hidden}
+.tools{padding:19px 21px 14px;gap:8px;flex-wrap:wrap}
+.tools h2{margin-right:auto}
+.tools input,.tools select{padding:7px 10px;font-size:13px;max-width:175px;font-weight:400}
+input{cursor:text}
+#filters{padding:0 21px 15px;gap:5px;flex-wrap:wrap}
+#filters button{padding:5px 10px;background:transparent;font-size:12px;border-color:transparent;color:var(--muted)}
+#filters button.on{background:var(--ink);color:white}
+#filters button:hover:not(.on){background:var(--soft)}
+.row{display:grid;grid-template-columns:72px minmax(150px,1fr) minmax(110px,25%) 12px;width:100%;border:none;border-top:1px solid #e8edf3;border-radius:0;gap:10px;text-align:left;padding:14px 21px;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
+.row small{display:block;font-weight:400;margin-top:3px}
+.row.selected{background:#eef9f6;box-shadow:inset 4px 0 #109680}
+.row.head{font-size:12px;color:var(--muted);background:#f7f9fc;padding-block:10px}
+.row .asset{font:600 13px var(--mono)}
+.row .asset small{font:12px Arial}
+.badge{border-radius:5px;color:var(--t);background:var(--bg);font-size:12px;font-weight:bold;padding:4px 9px;gap:6px;width:max-content}
+.badge i{width:6px;height:6px}
+aside{padding:23px;position:sticky;top:15px;overflow-wrap:anywhere}
+aside h3{margin:16px 0 7px;font-size:20px;letter-spacing:-.04em}
+aside h4{font-size:13px;margin:22px 0 7px}
+aside p,dialog p{font-size:14px;color:#42546b;line-height:1.8}
+code{font:13px/1.8 var(--mono);letter-spacing:0;background:#13263d;color:#bcf7e6;border-radius:8px;display:block;padding:14px 16px;overflow-wrap:anywhere}
+footer{padding:28px 0;justify-content:space-between;gap:8px;flex-wrap:wrap}
+dialog{padding:28px;width:min(460px,95%);color:var(--ink)}
+dialog::backdrop{background:#12203877}
+.close{float:right;border:none;font-size:20px;padding:0 5px}
+dialog p{margin:14px 0}
+dialog label{display:block;margin-top:16px;font-weight:600}
+dialog input{display:block;width:100%;margin-top:6px;font-size:12px}
+#error{color:#a51e3c}
+.empty{padding:36px 18px;text-align:center;color:var(--muted)}
+#message:not(:empty){margin-bottom:15px;color:var(--teal)}
+@media(max-width:1050px){.overview{grid-template-columns:1fr 1fr}.card:last-child{grid-column:1/-1;min-height:0}.board{grid-template-columns:1.6fr 1fr}.row{grid-template-columns:62px 1fr 100px 10px;padding-inline:12px}nav{gap:12px}}
+@media(max-width:800px){.board{display:flex;flex-direction:column}.list,aside{width:100%}header .wrap{height:auto;flex-wrap:wrap;padding-top:14px}nav{order:3;width:100%;justify-content:space-between;height:53px}h1{font-size:25px}.overview{grid-template-columns:1fr}.card{min-height:0}.actions button{padding:8px;font-size:12px}.top{padding-top:20px}.tools h2{width:100%}.tools input,.tools select{max-width:48%}#strip{align-items:start;flex-direction:column;gap:4px}.row{grid-template-columns:59px minmax(0,1fr) 14px;gap:5px}.asset{grid-column:2}.row>span:last-child{grid-column:3;grid-row:1}.row.head{display:none}.row .asset small{display:inline;margin-left:7px}.local{font-size:11px}.logo{font-size:18px}aside{position:static}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="logo"><svg width="33" height="36" viewBox="0 0 34 36" aria-hidden="true"><path d="M17 1 32 7v11q0 9-15 17Q2 27 2 18V7Z" fill="#49e3bd"/><g fill="none" stroke="#0a2035" stroke-width="2.2"><ellipse cx="17" cy="11" rx="7" ry="2.7"/><path d="M10 11v10c0 4 14 4 14 0V11M10 16c0 4 14 4 14 0"/></g></svg>JANG <b>DB Guard</b></div>
+<nav><button data-tab="all">통합 점검</button><button data-tab="sec">보안</button><button data-tab="ops">DB 운영</button><button data-tab="diff">전후 비교</button></nav>
+<span class="local"><i></i> 오프라인 분석</span>
+</div></header>
+<main class="wrap">
+<div class="top"><div><div class="kicker">DATABASE REVIEW &nbsp; / &nbsp; <span id="mode">DEMO</span></div>
+<h1 id="title">보안 및 운영 현황</h1></div>
+<div class="actions"><button id="reset">데모 초기화</button><button id="import"><span>↑</span> 데이터 불러오기</button><button id="report" class="solid"><span>↓</span> 보고서 저장</button></div></div>
+<div id="message" role="status"></div>
+<section class="overview" id="overview"></section>
+<div id="strip"></div>
+<section class="board">
+<div class="list">
+<div class="tools"><h2 id="listTitle">점검 결과</h2><select aria-label="DB 자산 선택" id="asset"></select>
+<input aria-label="검색" id="query" placeholder="규칙명 또는 ID 검색" type="search"></div>
+<div id="filters"></div>
+<div id="rows"></div>
+</div>
+<aside id="detail"></aside>
+</section>
+<footer>JANG DB Guard &nbsp; / &nbsp; v0.1.0 <span>정책 기반 점검 · 실시간 DB 접속 없음</span></footer>
+</main>
+<dialog id="upload"><form method="dialog"><button aria-label="닫기" class="close">×</button></form>
+<h2>데이터 불러오기</h2>
+<p>비식별 JSON 배열을 선택하세요. 파일은 이 페이지의 메모리에서만 분석합니다. 실제 계정, 주소, 비밀번호를 넣지 마세요.</p>
+<button id="sample">예제 JSON 저장</button>
+<label>현재 스냅샷<input id="now" type="file" accept=".json,application/json"></label>
+<label>이전 스냅샷 (비교할 때 선택)<input id="prior" type="file" accept=".json,application/json"></label>
+<p id="error" role="alert"></p>
+<button class="solid" id="analyze">점검 실행</button>
+</dialog>
+<script>'use strict';
+// A rule returns true for a policy violation. Missing evidence is handled centrally.
+const engines = ['PostgreSQL','MySQL','MariaDB','Oracle'];
+const levels = ['긴급','높음','주의','양호','미확인'];
+const groups = ['접근 보안','서버 보안','복구·내구성','성능·용량'];
+const rules = [];
+function rule(id, group, severity, title, keys, test, advice, scope=engines) {
+  rules.push({id, group:groups[group], severity, title, keys:keys.split(' '), test, advice, scope});
+}
+rule('SEC-01',0,1,'서비스 계정의 관리 권한','appAdmin',a=>a.appAdmin,
+ '서비스 계정별 유효 권한을 확인하세요. 테스트 환경에서 최소 권한 역할로 업무를 재현하고 기존 역할 매핑을 보관하세요.');
+rule('SEC-02',0,1,'접속 구간 암호화 미강제','tlsRequired',a=>!a.tlsRequired,
+ '모든 원격 접속 경로의 TLS 정책을 확인하세요. 인증서 갱신과 구형 드라이버 호환성을 먼저 검증하세요.');
+rule('SEC-03',0,2,'실패한 로그인 증가','failedLogins',a=>a.failedLogins>=20,
+ '최근 15분간 실패 20건 이상입니다. 배포와 비밀번호 갱신 시각을 대조하세요. 침해 여부는 감사 로그로 별도 확인하세요.');
+rule('SEC-04',0,1,'관리 작업 감사 공백','audit',a=>!a.audit,
+ '관리 작업의 기록과 보관 정책을 확인하세요. 시험 이벤트가 수집되는지 검증하고 민감한 값은 마스킹하세요.');
+rule('SEC-05',0,2,'기한을 넘긴 보안 패치','overduePatches',a=>a.overduePatches>0,
+ '기한이 지난 권고를 공급사 문서 및 백포트 이력과 대조하세요. 스테이징에서 성능과 복구를 검증하세요.');
+rule('SYS-01',1,1,'백업 저장소 권한 미분리','backupIsolated',a=>!a.backupIsolated,
+ '운영 계정의 백업 삭제 권한을 검토하고 별도 복구 계정으로 복원 시험을 진행하세요.');
+rule('SYS-02',1,2,'호스트 보안 로그 수집 중단','hostLogging',a=>!a.hostLogging,
+ '수집기 상태와 최근 수신 시각을 확인하고 시험 로그로 전송 경로를 검증하세요.');
+rule('SYS-03',1,1,'관리자 다중 인증 미적용','adminMfa',a=>!a.adminMfa,
+ '관리자 접근 경로의 MFA 적용 범위를 확인하세요. 비상 계정 복구 절차를 먼저 검증하세요.');
+rule('DB-01',2,1,'백업 경과 시간 초과','backupHours backupLimitHours',a=>a.backupHours>a.backupLimitHours,
+ '최근 성공 백업이 허용 시간보다 오래됐습니다. 작업 실패 원인과 로그 연속성을 확인하고 격리 환경에서 복원하세요.');
+rule('DB-02',2,2,'복구 훈련 주기 초과','restoreDays',a=>a.restoreDays>90,
+ '마지막 복원 시험 후 90일이 지났습니다. 별도 환경에서 복원하고 데이터 정합성과 RTO를 기록하세요.');
+rule('DB-03',2,1,'복제 지연 기준 초과','lagSeconds lagLimitSeconds',a=>a.lagSeconds>a.lagLimitSeconds,
+ '전송 지연과 적용 지연을 분리하세요. 수신 위치와 적용 위치를 다시 측정하고 전환 전 정합성을 확인하세요.');
+rule('OPS-01',3,1,'볼륨 사용률 90% 이상','diskPct',a=>a.diskPct>=90,
+ '증가 속도와 여유 공간을 확인하고 증설 계획을 세우세요. DB 로그 파일을 직접 삭제하지 마세요.');
+rule('OPS-02',3,2,'연결 사용률 85% 이상','connectionsPct',a=>a.connectionsPct>=85,
+ '피크 시간의 풀 대기와 장기 유휴 연결을 확인하세요. 최대 연결 수를 바꾸기 전 메모리 여유를 검증하세요.');
+rule('OPS-03',3,2,'장기 잠금 대기','lockSeconds',a=>a.lockSeconds>=60,
+ '최장 대기 시간이 60초 이상입니다. 차단 세션과 트랜잭션 범위를 확인하고 임의 종료를 피하세요.');
+rule('PG-01',2,0,'WAL 내구성 설정 경고','fsync',a=>!a.fsync,
+ 'fsync 비활성 상태입니다. 장애 시 손상 가능성을 검토하고 공식 절차에 따라 저장 장치 동기화와 복구 검증을 계획하세요.',['PostgreSQL']);
+rule('PG-02',3,2,'자동 정리 설정 점검','autovacuum',a=>!a.autovacuum,
+ '테이블별 정리 정책과 XID age를 확인하세요. 일반 autovacuum 비활성 시 수동 정리 계획을 검토하세요.',['PostgreSQL']);
+rule('MY-01',2,1,'커밋 시 InnoDB 로그 정책 확인','flushAtCommit',a=>a.flushAtCommit!==1,
+ '커밋별 flush 기준은 1입니다. 버전별 동작과 binlog 동기화 정책, 허용 유실량 및 I/O 지연을 함께 검토하세요.',['MySQL','MariaDB']);
+rule('ORA-01',3,1,'FRA 할당량 90% 이상 사용','fraPct',a=>a.fraPct>=90,
+ 'FRA의 회수 가능한 공간과 보관 정책, 대기 DB의 적용 상태를 확인하세요. 사용률만으로 고갈을 단정할 수 없습니다.',['Oracle']);
+rule('COR-01',0,0,'서비스 계정의 관리 권한과 감사 공백','appAdmin audit',a=>a.appAdmin&&!a.audit,
+ '서비스 계정 권한을 검토하는 동안 감사 증적부터 확보하세요. 최소 권한 역할로 회귀 테스트 후 감사 로그가 남는지 재확인하세요.');
+rule('COR-02',2,0,'백업 지연과 복제 지연 동시 발생','backupHours backupLimitHours lagSeconds lagLimitSeconds',
+ a=>a.backupHours>a.backupLimitHours&&a.lagSeconds>a.lagLimitSeconds,
+ '복구 경로 두 곳이 동시에 기준을 벗어났습니다. 최신 복원 가능 시점과 복제 위치를 확인한 뒤 전환 여부를 판단하세요.');
+rule('COR-03',1,0,'백업 권한 미분리와 복구 훈련 지연','backupIsolated restoreDays',a=>!a.backupIsolated&&a.restoreDays>90,
+ '백업 권한 경계를 확인하고 별도 환경에서 복구 가능성을 먼저 검증하세요.');
+const numeric = new Set('failedLogins overduePatches backupHours backupLimitHours restoreDays lagSeconds lagLimitSeconds diskPct connectionsPct lockSeconds flushAtCommit fraPct'.split(' '));
+const applies=(engine)=>rules.filter(r=>r.scope.includes(engine));
+function validate(doc) {
+  if(!Array.isArray(doc)||!doc.length||doc.length>100) throw Error('1~100개 자산을 JSON 배열로 입력하세요.');
+  const ids=new Set();
+  for (const a of doc) {
+    if(!a||typeof a!=='object'||typeof a.id!=='string'||!/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,31}$/.test(a.id)||ids.has(a.id)||!engines.includes(a.engine))
+      throw Error('자산 별칭의 형식, 중복 또는 DB 종류를 확인하세요.');
+    ids.add(a.id);
+    const allowed=new Set(['id','engine',...applies(a.engine).flatMap(r=>r.keys)]);
+    for(const [k,v] of Object.entries(a)){
+      if(!allowed.has(k)) throw Error('알 수 없는 필드가 있습니다. 예제와 DB 종류를 확인하고 민감정보를 제거하세요.');
+      if(k==='id'||k==='engine'||v===null) continue;
+      if(numeric.has(k)?(!Number.isFinite(v)||v<0||v>Number.MAX_SAFE_INTEGER||
+          (k.endsWith('Pct')&&v>100)||(['overduePatches','failedLogins'].includes(k)&&!Number.isInteger(v))||
+          (k==='flushAtCommit'&&![0,1,2,...(a.engine==='MariaDB'?[3]:[])].includes(v))):typeof v!=='boolean')
+        throw Error(k+' 값의 형식 또는 범위가 잘못되었습니다.');
+    }
+  }
+  return doc;
+}
+function audit(doc) {
+  return validate(doc).flatMap(a=>applies(a.engine).map(r=>{
+    const evidence=r.keys.map(k=>k+' = '+(a[k]??'미수집')).join('  ·  ');
+    const level=r.keys.some(k=>a[k]==null)?4:r.test(a)?r.severity:3;
+    return {asset:a.id,engine:a.engine,id:r.id,group:r.group,title:r.title,level,
+      status:levels[level],evidence,advice:level===4?'누락된 근거를 보완한 뒤 다시 점검하세요.':level===3?'이 항목의 정책 위반 조건이 충족되지 않았습니다.':r.advice};
+  })).sort((a,b)=>a.level-b.level);
+}
+function compare(before,after) {
+  const key=r=>[r.asset,r.engine,r.id].join('/');
+  const left=new Map(before.map(r=>[key(r),r])), right=new Map(after.map(r=>[key(r),r]));
+  return [...new Set([...left.keys(),...right.keys()])].flatMap(k=>{
+    const a=left.get(k),b=right.get(k);
+    if(a&&b&&a.level===b.level)return [];
+    const change=!a||!b||a.level===4||b.level===4?'비교 불가':b.level===3?'해결':'신규';
+    return [{...(b||a),change,previous:a?.status??'대상 없음',current:b?.status??'대상 없음',before:a?.evidence??'-',after:b?.evidence??'-'}];
+  });
+}
+if(typeof module!=='undefined') module.exports={rules,validate,audit,compare,levels,engines,applies};
+
+const demo=[
+  {
+    "id": "orders-pg",
+    "engine": "PostgreSQL",
+    "appAdmin": true,
+    "tlsRequired": true,
+    "failedLogins": 29,
+    "audit": false,
+    "overduePatches": 0,
+    "backupIsolated": true,
+    "hostLogging": true,
+    "adminMfa": true,
+    "backupHours": 4,
+    "backupLimitHours": 24,
+    "restoreDays": 35,
+    "lagSeconds": 3,
+    "lagLimitSeconds": 60,
+    "diskPct": 56,
+    "connectionsPct": 54,
+    "lockSeconds": 0,
+    "fsync": true,
+    "autovacuum": true
+  },
+  {
+    "id": "billing-mysql",
+    "engine": "MySQL",
+    "appAdmin": false,
+    "tlsRequired": true,
+    "failedLogins": 2,
+    "audit": true,
+    "overduePatches": 0,
+    "backupIsolated": true,
+    "hostLogging": true,
+    "adminMfa": true,
+    "backupHours": 29,
+    "backupLimitHours": 24,
+    "restoreDays": 35,
+    "lagSeconds": 123,
+    "lagLimitSeconds": 60,
+    "diskPct": 56,
+    "connectionsPct": 89,
+    "lockSeconds": 0,
+    "flushAtCommit": 1
+  },
+  {
+    "id": "ledger-ora",
+    "engine": "Oracle",
+    "appAdmin": false,
+    "tlsRequired": true,
+    "failedLogins": 2,
+    "audit": true,
+    "overduePatches": 0,
+    "backupIsolated": true,
+    "hostLogging": true,
+    "adminMfa": true,
+    "backupHours": 4,
+    "backupLimitHours": 24,
+    "restoreDays": 97,
+    "lagSeconds": 3,
+    "lagLimitSeconds": 60,
+    "diskPct": 56,
+    "connectionsPct": 54,
+    "lockSeconds": 0,
+    "fraPct": 91
+  },
+  {
+    "id": "catalog-maria",
+    "engine": "MariaDB",
+    "appAdmin": false,
+    "tlsRequired": true,
+    "failedLogins": 2,
+    "audit": true,
+    "overduePatches": 1,
+    "backupIsolated": false,
+    "hostLogging": null,
+    "adminMfa": true,
+    "backupHours": 4,
+    "backupLimitHours": 24,
+    "restoreDays": 35,
+    "lagSeconds": 3,
+    "lagLimitSeconds": 60,
+    "diskPct": 56,
+    "connectionsPct": 54,
+    "lockSeconds": 73,
+    "flushAtCommit": 1
+  }
+]
+;const review=[
+  {
+    "id": "orders-pg",
+    "engine": "PostgreSQL",
+    "appAdmin": false,
+    "tlsRequired": true,
+    "failedLogins": 2,
+    "audit": true,
+    "overduePatches": 0,
+    "backupIsolated": true,
+    "hostLogging": true,
+    "adminMfa": true,
+    "backupHours": 4,
+    "backupLimitHours": 24,
+    "restoreDays": 35,
+    "lagSeconds": 3,
+    "lagLimitSeconds": 60,
+    "diskPct": 56,
+    "connectionsPct": 54,
+    "lockSeconds": 0,
+    "fsync": true,
+    "autovacuum": true
+  },
+  {
+    "id": "billing-mysql",
+    "engine": "MySQL",
+    "appAdmin": false,
+    "tlsRequired": true,
+    "failedLogins": 2,
+    "audit": true,
+    "overduePatches": 0,
+    "backupIsolated": true,
+    "hostLogging": true,
+    "adminMfa": true,
+    "backupHours": 4,
+    "backupLimitHours": 24,
+    "restoreDays": 35,
+    "lagSeconds": 3,
+    "lagLimitSeconds": 60,
+    "diskPct": 56,
+    "connectionsPct": 89,
+    "lockSeconds": 0,
+    "flushAtCommit": 1
+  },
+  {
+    "id": "ledger-ora",
+    "engine": "Oracle",
+    "appAdmin": false,
+    "tlsRequired": true,
+    "failedLogins": 2,
+    "audit": true,
+    "overduePatches": 0,
+    "backupIsolated": true,
+    "hostLogging": true,
+    "adminMfa": true,
+    "backupHours": 4,
+    "backupLimitHours": 24,
+    "restoreDays": 97,
+    "lagSeconds": 3,
+    "lagLimitSeconds": 60,
+    "diskPct": 56,
+    "connectionsPct": 54,
+    "lockSeconds": 0,
+    "fraPct": 67
+  },
+  {
+    "id": "catalog-maria",
+    "engine": "MariaDB",
+    "appAdmin": false,
+    "tlsRequired": true,
+    "failedLogins": 2,
+    "audit": true,
+    "overduePatches": 1,
+    "backupIsolated": true,
+    "hostLogging": null,
+    "adminMfa": true,
+    "backupHours": 4,
+    "backupLimitHours": 24,
+    "restoreDays": 35,
+    "lagSeconds": 3,
+    "lagLimitSeconds": 60,
+    "diskPct": 56,
+    "connectionsPct": 54,
+    "lockSeconds": 0,
+    "flushAtCommit": 1
+  }
+]
+;
+'use strict';
+const el=id=>document.getElementById(id);
+let data,old,mode,tabName,filter,visible;
+const conditions={
+ 'SEC-01':'서비스 계정에 상시 관리 권한이 있음','SEC-02':'원격 접속 경로에서 TLS가 필수가 아님',
+ 'SEC-03':'최근 15분 로그인 실패 ≥ 20건','SEC-04':'관리 작업 감사 기록이 비활성화됨',
+ 'SEC-05':'기한이 지난 보안 패치가 1건 이상','SYS-01':'운영 계정과 백업 관리 권한이 분리되지 않음',
+ 'SYS-02':'호스트 보안 로그 수집이 중단됨','SYS-03':'관리자 접근에 MFA가 적용되지 않음',
+ 'DB-01':'백업 경과 시간 > 허용 시간','DB-02':'마지막 복원 시험 후 90일 초과','DB-03':'복제 지연 시간 > 허용 지연 시간',
+ 'OPS-01':'볼륨 사용률 ≥ 90%','OPS-02':'연결 사용률 ≥ 85%','OPS-03':'최장 잠금 대기 ≥ 60초',
+ 'PG-01':'fsync = off','PG-02':'autovacuum = off','MY-01':'innodb_flush_log_at_trx_commit 값이 1과 다름',
+ 'ORA-01':'FRA 사용량 ÷ 할당량 ≥ 90%','COR-01':'SEC-01과 SEC-04가 같은 자산에서 동시에 발생',
+ 'COR-02':'DB-01과 DB-03이 같은 자산에서 동시에 발생','COR-03':'SYS-01과 DB-02가 같은 자산에서 동시에 발생'
+};
+const tabs={all:'보안 및 운영 현황',sec:'접근 및 서버 보안',ops:'DB 운영 현황',diff:'조치 전후 비교'};
+const count=(list,i)=>list.filter(r=>r.level===i).length;
+const badge=r=>'<span class="badge l'+r.level+'"><i></i>'+r.status+'</span>';
+const label=r=>r.level<3?r.title:({
+  'SEC-01':'서비스 계정 권한','SEC-02':'원격 접속 암호화','SEC-03':'로그인 실패 추이','SEC-04':'관리 작업 감사','SEC-05':'보안 패치 기한',
+  'SYS-01':'백업 저장소 권한 분리','SYS-02':'호스트 보안 로그 수집','SYS-03':'관리자 다중 인증','DB-01':'백업 주기','DB-02':'복구 훈련 주기','DB-03':'복제 지연',
+  'OPS-01':'볼륨 사용률','OPS-02':'연결 사용률','OPS-03':'잠금 대기','PG-01':'WAL 내구성','PG-02':'자동 정리','MY-01':'커밋 로그 정책','ORA-01':'FRA 사용률',
+  'COR-01':'관리 권한과 감사 정책','COR-02':'백업 및 복제 지연','COR-03':'백업 권한과 복구 훈련'
+})[r.id];
+function loadData(current,previous,source){
+  data=audit(current);old=previous?audit(previous):null;mode=source;
+  el('mode').textContent=source;
+  el('message').textContent='';
+  el('asset').replaceChildren(new Option('모든 자산',''),...current.map(a=>new Option(a.id,a.id)));
+  document.querySelector('[data-tab=diff]').disabled=!old;
+  selectTab(previous&&source==='LOCAL'?'diff':'all');
+}
+function selectTab(t){
+  tabName=t;filter=t==='diff'?'변경 전체':'위험 전체';el('query').value='';
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  el('title').textContent=tabs[t];render();
+}
+function render(){
+  const diff=tabName==='diff',asset=el('asset').value;
+  const set=data.filter(r=>(!asset||asset===r.asset)&&(tabName==='sec'?groups.slice(0,2).includes(r.group):tabName==='ops'?groups.slice(2).includes(r.group):true));
+  const risks=set.filter(r=>r.level<3),done=set.length-count(set,4),pct=Math.round(done/set.length*100);
+  const names=[...new Set(set.map(r=>r.asset))], totals=names.map(n=>risks.filter(r=>r.asset===n).length);
+  const max=Math.max(...totals,1);
+  const rank=names.map((name,i)=>({name,n:totals[i]})).sort((a,b)=>b.n-a.n).slice(0,4);
+  el('overview').innerHTML=`
+  <div class="card"><div class="stathead"><strong>점검 완료율</strong><small>자산 ${names.length}개</small></div>
+  <div class="pairs"><div class="ring" style="background:conic-gradient(#129c86 ${pct}%,#e4ebeF 0)"><b>${pct}%</b></div>
+  <div><b>${done} / ${set.length}건</b><br><small>양호 ${count(set,3)}건<br>미확인 ${count(set,4)}건</small></div></div></div>
+  <div class="card"><div class="stathead"><strong>위험 항목</strong><small>복합 규칙 포함</small></div>
+  <div class="num">${risks.length}<em>건</em></div>
+  <div class="bar">${[0,1,2].map(i=>count(set,i)?'<div class="l'+i+'" style="flex:'+count(set,i)+'"></div>':'').join('')}</div>
+  <div class="legend">${[0,1,2].map(i=>'<span class="l'+i+'"><i></i>'+levels[i]+'<b>'+count(set,i)+'</b></span>').join('')}</div></div>
+  <div class="card"><div class="stathead"><strong>자산별 위험 항목</strong><small>상위 ${rank.length}개 · 건</small></div>
+  ${rank.map(a=>'<div class="assetbar"><span>'+a.name+'</span><div><b style="width:'+a.n/max*100+'%"></b></div><b>'+a.n+'</b></div>').join('')}</div>`;
+  const changes=old?compare(old,data).filter(r=>!asset||r.asset===asset):[];
+  const summary=diff?'해결 '+changes.filter(c=>c.change==='해결').length+'건 · 신규 '+changes.filter(c=>c.change==='신규').length+'건 · 비교 불가 '+changes.filter(c=>c.change==='비교 불가').length+'건':
+    '복합 위험 '+risks.filter(r=>r.id.startsWith('COR')).length+'건 · 누락된 근거는 양호 판정에서 제외합니다.';
+  el('strip').innerHTML='<span><b>'+(mode==='LOCAL'?'내 파일':mode==='DEMO'?'가상 데이터':'가상 데이터 · 조치 후')+'</b> &nbsp; '+summary+'</span>'+
+    (mode==='DEMO'?'<button id="next">조치 후 결과 비교 →</button>':old?'<button id="next">'+(diff?'현재 현황 보기':'전후 비교 보기')+' →</button>':'');
+  if(el('next'))el('next').onclick=()=>{if(mode==='DEMO')loadData(review,demo,'REVIEW');selectTab(diff?'all':'diff')};
+  const source=diff?changes:set;
+  const filters=diff?['변경 전체','해결','신규','비교 불가']:['위험 전체',...levels,'모두'];
+  const matches=(r,f)=>diff?(f==='변경 전체'||r.change===f):(f==='위험 전체'?r.level<3:f==='모두'||r.status===f);
+  el('filters').innerHTML=filters.map(f=>'<button class="'+(filter===f?'on':'')+'" data-filter="'+f+'">'+f+' '+source.filter(r=>matches(r,f)).length+'</button>').join('');
+  const q=el('query').value.trim().toLowerCase();
+  visible=source.filter(r=>matches(r,filter)&&[r.title,label(r),r.group,r.asset,r.engine,r.id,r.evidence].join(' ').toLowerCase().includes(q));
+  el('listTitle').textContent=diff?'변경 내역':'점검 결과';
+  el('rows').innerHTML='<div class="row head"><span>'+(diff?'구분':'판정')+'</span><span>점검 항목</span><span>자산 / DBMS</span></div>'+
+    (visible.length?visible.map((r,i)=>`<button class="row" data-row="${i}">${diff?'<span>'+r.change+'</span>':badge(r)}
+      <span>${diff?r.title:label(r)}<small>${r.id} &nbsp; · &nbsp; ${diff?r.previous+' → '+r.current:r.group}</small></span>
+      <span class="asset">${r.asset}<small>${r.engine}</small></span><span>›</span></button>`).join(''):'<div class="empty">조건에 맞는 항목이 없습니다.</div>');
+  selectRow(0);
+}
+const evidence=s=>'<code>'+s.split('  ·  ').join('<br>')+'</code>';
+function selectRow(i){
+
+  const r=visible[i];
+  document.querySelectorAll('[data-row]').forEach((b,j)=>b.classList.toggle('selected',i===j));
+  el('detail').innerHTML=r?`<div class="stathead"><h2>판정 근거</h2>${r.change?'<b>'+r.change+'</b>':badge(r)}</div>
+    <h3>${r.change?r.title:label(r)}</h3><small>${r.id} &nbsp; / &nbsp; ${r.asset} · ${r.engine}</small>
+    ${r.change?'<h4>이전 · '+r.previous+'</h4>'+evidence(r.before)+'<h4>현재 · '+r.current+'</h4>'+evidence(r.after):'<h4>수집된 값</h4>'+evidence(r.evidence)}
+    <h4>검토 및 검증</h4><p>${r.change==='비교 불가'?'두 파일의 자산 별칭, DB 종류와 수집 범위를 대조하세요.':r.advice}</p>
+    <h4>위험 판정 조건</h4><p>${conditions[r.id]}</p>`:'<h2>판정 근거</h2><p>필터를 변경해 항목을 선택하세요.</p>';
+}
+function save(name,content){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([content],{type:'application/json'}));link.download=name;link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.tab==='diff'&&mode==='DEMO')loadData(review,demo,'REVIEW');
+  selectTab(b.dataset.tab);
+});
+el('filters').onclick=e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;render()}};
+el('rows').onclick=e=>{const b=e.target.closest('[data-row]');if(b){selectRow(+b.dataset.row);if(innerWidth<=800)el('detail').scrollIntoView()}};
+el('asset').onchange=render;el('query').oninput=render;
+el('reset').onclick=()=>loadData(demo,review,'DEMO');
+el('report').onclick=()=>{
+  save('guard-report.json',JSON.stringify({source:mode,version:'0.1.0',exportedAt:new Date().toISOString(),
+    results:data.map(r=>({...r,title:label(r),condition:conditions[r.id]})),changes:old&&mode!=='DEMO'?compare(old,data):null},null,2));
+  el('message').textContent='전체 자산의 보고서를 생성했습니다. 공유 전 별칭과 근거 값을 확인하세요.';
+};
+el('sample').onclick=()=>save('demo.json',JSON.stringify(demo,null,2));
+el('import').onclick=()=>{el('error').textContent='';el('prior').value=el('now').value='';el('upload').showModal()};
+async function readDoc(file){
+  if(!file||file.size>524288)throw Error('512 KiB 이하의 JSON 파일을 선택하세요.');
+  let doc;try{doc=JSON.parse(await file.text())}catch{throw Error('JSON 문법을 확인하세요.')}
+  return validate(doc);
+}
+el('analyze').onclick=async()=>{
+  try{
+    const current=await readDoc(el('now').files[0]),prior=el('prior').files[0];
+    loadData(current,prior?await readDoc(prior):null,'LOCAL');
+    el('now').value=el('prior').value='';el('upload').close();
+  }catch(e){el('error').textContent=e.message}
+};
+loadData(demo,review,'DEMO');
+</script></body></html>

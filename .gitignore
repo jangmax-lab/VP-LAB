@@ -1,0 +1,14 @@
+node_modules/
+.env*
+*.pem
+*.key
+*.log
+*.dump
+*.bak
+*.json
+!demo.json
+!review.json
+!package.json
+private/
+reports/
+.DS_Store
