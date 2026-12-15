@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="96" viewBox="0 0 128 96" role="img" aria-label="VP-LAB lotus">
+  <title>VP-LAB · 연꽃</title>
+  <circle cx="64" cy="9" r="7.4" fill="#FFC12B"/>
+  <path fill="#FFB917" fill-rule="evenodd" d="M64 19C61 33 48 38 48 52C48 66 62 72 64 87C66 72 80 66 80 52C80 38 67 33 64 19ZM64 45C62 51 59.5 52.5 59.5 57S62 63 64 68C66 63 68.5 61.5 68.5 57S66 51 64 45Z"/>
+  <g id="petals">
+    <path fill="#09C4BF" d="M32 19C42 20 49 30 49 40C39 58 51 67 57 77C48 69 32 64 32 46C32 35 42 26 32 19Z"/>
+    <path fill="#35BA78" d="M1 42Q19 38 30 50C33 65 49 70 57 81Q47 73 33 73C7 73 17 46 1 42Z"/>
+    <path fill="#2C66ED" d="M9 67C1 70 8 78 25 75C43 72 59 81 63 94C53 86 43 94 31 94C11 94-9 67 9 67Z"/>
+  </g>
+  <use href="#petals" transform="translate(128 0) scale(-1 1)"/>
+</svg>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCAxMjggOTYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iVlAtTEFCIGxvdHVzIj4KICA8dGl0bGU+VlAtTEFCIMK3IOyXsOq9gzwvdGl0bGU+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI5IiByPSI3LjQiIGZpbGw9IiNGRkMxMkIiLz4KICA8cGF0aCBmaWxsPSIjRkZCOTE3IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik02NCAxOUM2MSAzMyA0OCAzOCA0OCA1MkM0OCA2NiA2MiA3MiA2NCA4N0M2NiA3MiA4MCA2NiA4MCA1MkM4MCAzOCA2NyAzMyA2NCAxOVpNNjQgNDVDNjIgNTEgNTkuNSA1Mi41IDU5LjUgNTdTNjIgNjMgNjQgNjhDNjYgNjMgNjguNSA2MS41IDY4LjUgNTdTNjYgNTEgNjQgNDVaIi8+CiAgPGcgaWQ9InBldGFscyI+CiAgICA8cGF0aCBmaWxsPSIjMDlDNEJGIiBkPSJNMzIgMTlDNDIgMjAgNDkgMzAgNDkgNDBDMzkgNTggNTEgNjcgNTcgNzdDNDggNjkgMzIgNjQgMzIgNDZDMzIgMzUgNDIgMjYgMzIgMTlaIi8+CiAgICA8cGF0aCBmaWxsPSIjMzVCQTc4IiBkPSJNMSA0MlExOSAzOCAzMCA1MEMzMyA2NSA0OSA3MCA1NyA4MVE0NyA3MyAzMyA3M0M3IDczIDE3IDQ2IDEgNDJaIi8+CiAgICA8cGF0aCBmaWxsPSIjMkM2NkVEIiBkPSJNOSA2N0MxIDcwIDggNzggMjUgNzVDNDMgNzIgNTkgODEgNjMgOTRDNTMgODYgNDMgOTQgMzEgOTRDMTEgOTQtOSA2NyA5IDY3WiIvPgogIDwvZz4KICA8dXNlIGhyZWY9IiNwZXRhbHMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyOCAwKSBzY2FsZSgtMSAxKSIvPgo8L3N2Zz4K">
 <title>VP-LAB · 통합 점검</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#13233b;--muted:#586b80;--line:#dce4ed;--teal:#007967;--blue:#164ad4;--soft:#f4f7fb;--mono:Consolas,'Liberation Mono',monospace}
@@ -12,9 +13,8 @@ body{margin:0;background:var(--soft);color:var(--ink);font:14px/1.55 Arial,'Noto
 header{background:#101f35;color:white}
 header .wrap,.logo,nav,.local,.top,.actions,.tools,#filters,.row,.badge,footer,#strip,.stathead{display:flex;align-items:center}
 header .wrap{height:72px;gap:6%}
-.logo{font-size:21px;font-weight:800;letter-spacing:-.04em;gap:6px;white-space:nowrap}
-.logo b{font-weight:500;letter-spacing:-.035em;color:#aebfd4}
-.logo svg{margin-right:5px}
+.logo{font-size:21px;font-weight:800;letter-spacing:.005em;gap:10px;white-space:nowrap}
+.logo img{display:block;width:52px;height:auto}
 button,input,select{font:inherit;letter-spacing:inherit;color:inherit;background:white;border:1px solid #cfd9e5;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600}
 button:hover{background:#ecf2f9}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #40baa1}
@@ -93,12 +93,12 @@ dialog input{display:block;width:100%;margin-top:6px;font-size:12px}
 .empty{padding:36px 18px;text-align:center;color:var(--muted)}
 #message:not(:empty){margin-bottom:15px;color:var(--teal)}
 @media(max-width:1050px){.overview{grid-template-columns:1fr 1fr}.card:last-child{grid-column:1/-1;min-height:0}.board{grid-template-columns:1.6fr 1fr}.row{grid-template-columns:62px 1fr 100px 10px;padding-inline:12px}nav{gap:12px}}
-@media(max-width:800px){.board{display:flex;flex-direction:column}.list,aside{width:100%}header .wrap{height:auto;flex-wrap:wrap;padding-top:14px}nav{order:3;width:100%;justify-content:space-between;height:53px}h1{font-size:25px}.overview{grid-template-columns:1fr}.card{min-height:0}.actions button{padding:8px;font-size:12px}.top{padding-top:20px}.tools h2{width:100%}.tools input,.tools select{max-width:48%}#strip{align-items:start;flex-direction:column;gap:4px}.row{grid-template-columns:59px minmax(0,1fr) 14px;gap:5px}.asset{grid-column:2}.row>span:last-child{grid-column:3;grid-row:1}.row.head{display:none}.row .asset small{display:inline;margin-left:7px}.local{font-size:11px}.logo{font-size:18px}aside{position:static}}
+@media(max-width:800px){.board{display:flex;flex-direction:column}.list,aside{width:100%}header .wrap{height:auto;flex-wrap:wrap;padding-top:14px}nav{order:3;width:100%;justify-content:space-between;height:53px}h1{font-size:25px}.overview{grid-template-columns:1fr}.card{min-height:0}.actions button{padding:8px;font-size:12px}.top{padding-top:20px}.tools h2{width:100%}.tools input,.tools select{max-width:48%}#strip{align-items:start;flex-direction:column;gap:4px}.row{grid-template-columns:59px minmax(0,1fr) 14px;gap:5px}.asset{grid-column:2}.row>span:last-child{grid-column:3;grid-row:1}.row.head{display:none}.row .asset small{display:inline;margin-left:7px}.local{font-size:11px}.logo{font-size:18px;gap:7px}.logo img{width:42px}aside{position:static}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<div class="logo"><svg width="33" height="36" viewBox="0 0 34 36" aria-hidden="true"><path d="M17 1 32 7v11q0 9-15 17Q2 27 2 18V7Z" fill="#49e3bd"/><g fill="none" stroke="#0a2035" stroke-width="2.2"><ellipse cx="17" cy="11" rx="7" ry="2.7"/><path d="M10 11v10c0 4 14 4 14 0V11M10 16c0 4 14 4 14 0"/></g></svg>VP-LAB</div>
+<div class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCAxMjggOTYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iVlAtTEFCIGxvdHVzIj4KICA8dGl0bGU+VlAtTEFCIMK3IOyXsOq9gzwvdGl0bGU+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI5IiByPSI3LjQiIGZpbGw9IiNGRkMxMkIiLz4KICA8cGF0aCBmaWxsPSIjRkZCOTE3IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik02NCAxOUM2MSAzMyA0OCAzOCA0OCA1MkM0OCA2NiA2MiA3MiA2NCA4N0M2NiA3MiA4MCA2NiA4MCA1MkM4MCAzOCA2NyAzMyA2NCAxOVpNNjQgNDVDNjIgNTEgNTkuNSA1Mi41IDU5LjUgNTdTNjIgNjMgNjQgNjhDNjYgNjMgNjguNSA2MS41IDY4LjUgNTdTNjYgNTEgNjQgNDVaIi8+CiAgPGcgaWQ9InBldGFscyI+CiAgICA8cGF0aCBmaWxsPSIjMDlDNEJGIiBkPSJNMzIgMTlDNDIgMjAgNDkgMzAgNDkgNDBDMzkgNTggNTEgNjcgNTcgNzdDNDggNjkgMzIgNjQgMzIgNDZDMzIgMzUgNDIgMjYgMzIgMTlaIi8+CiAgICA8cGF0aCBmaWxsPSIjMzVCQTc4IiBkPSJNMSA0MlExOSAzOCAzMCA1MEMzMyA2NSA0OSA3MCA1NyA4MVE0NyA3MyAzMyA3M0M3IDczIDE3IDQ2IDEgNDJaIi8+CiAgICA8cGF0aCBmaWxsPSIjMkM2NkVEIiBkPSJNOSA2N0MxIDcwIDggNzggMjUgNzVDNDMgNzIgNTkgODEgNjMgOTRDNTMgODYgNDMgOTQgMzEgOTRDMTEgOTQtOSA2NyA5IDY3WiIvPgogIDwvZz4KICA8dXNlIGhyZWY9IiNwZXRhbHMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyOCAwKSBzY2FsZSgtMSAxKSIvPgo8L3N2Zz4K" alt="" width="52" height="39">VP-LAB</div>
 <nav><button data-tab="all">통합 점검</button><button data-tab="sec">보안</button><button data-tab="ops">DB 운영</button><button data-tab="diff">전후 비교</button></nav>
 <span class="local"><i></i> 오프라인 분석</span>
 </div></header>
