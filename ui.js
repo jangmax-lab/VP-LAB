@@ -95,7 +95,7 @@ el('rows').onclick=e=>{const b=e.target.closest('[data-row]');if(b){selectRow(+b
 el('asset').onchange=render;el('query').oninput=render;
 el('reset').onclick=()=>loadData(demo,review,'DEMO');
 el('report').onclick=()=>{
-  save('guard-report.json',JSON.stringify({source:mode,version:'0.1.0',exportedAt:new Date().toISOString(),
+  save('VP-LAB-report.json',JSON.stringify({source:mode,version:'0.1.0',exportedAt:new Date().toISOString(),
     results:data.map(r=>({...r,title:label(r),condition:conditions[r.id]})),changes:old&&mode!=='DEMO'?compare(old,data):null},null,2));
   el('message').textContent='전체 자산의 보고서를 생성했습니다. 공유 전 별칭과 근거 값을 확인하세요.';
 };

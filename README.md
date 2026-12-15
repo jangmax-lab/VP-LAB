@@ -1,4 +1,4 @@
-# JANG DB Guard
+# VP-LAB
 
 **DB 보안과 운영 위험을 같은 화면에서 검토하는 오프라인 점검 도구**
 
@@ -6,7 +6,7 @@ PostgreSQL · MySQL · MariaDB · Oracle  |  한국어 대시보드  |  21개 �
 
 관리 권한을 가진 서비스 계정의 작업이 감사 로그에 남는지, 백업이 늦어진 시점에 복제도 지연되는지 확인합니다. 비식별 JSON 파일을 브라우저에서 분석하며 DB에 접속하거나 설정을 변경하지 않습니다.
 
-![가상 데이터로 실행한 JANG DB Guard 통합 점검 화면](dashboard.png)
+![가상 데이터로 실행한 VP-LAB 통합 점검 화면](dashboard.png)
 
 ## 1분 데모
 
@@ -65,8 +65,8 @@ MODEL_NAME은 사용할 모델 ID로 교체합니다. 첫 줄에서 전송할 �
 ## 선택형 Docker 실행
 
 ```sh
-docker build -t jang-db-guard .
-docker run --rm -p 127.0.0.1:8080:8080 jang-db-guard
+docker build -t vp-lab .
+docker run --rm -p 127.0.0.1:8080:8080 vp-lab
 ```
 
 브라우저에서 http://127.0.0.1:8080 을 엽니다. 컨테이너에는 정적 페이지 한 개만 복사합니다. Docker 빌드와 DB별 SQL은 배포 환경에서 별도 확인이 필요합니다.

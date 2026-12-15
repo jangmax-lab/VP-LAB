@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>JANG DB Guard · 통합 점검</title>
+<title>VP-LAB · 통합 점검</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#13233b;--muted:#586b80;--line:#dce4ed;--teal:#007967;--blue:#164ad4;--soft:#f4f7fb;--mono:Consolas,'Liberation Mono',monospace}
 body{margin:0;background:var(--soft);color:var(--ink);font:14px/1.55 Arial,'Noto Sans CJK KR','Malgun Gothic',sans-serif;letter-spacing:-.025em}
@@ -98,7 +98,7 @@ dialog input{display:block;width:100%;margin-top:6px;font-size:12px}
 </head>
 <body>
 <header><div class="wrap">
-<div class="logo"><svg width="33" height="36" viewBox="0 0 34 36" aria-hidden="true"><path d="M17 1 32 7v11q0 9-15 17Q2 27 2 18V7Z" fill="#49e3bd"/><g fill="none" stroke="#0a2035" stroke-width="2.2"><ellipse cx="17" cy="11" rx="7" ry="2.7"/><path d="M10 11v10c0 4 14 4 14 0V11M10 16c0 4 14 4 14 0"/></g></svg>JANG <b>DB Guard</b></div>
+<div class="logo"><svg width="33" height="36" viewBox="0 0 34 36" aria-hidden="true"><path d="M17 1 32 7v11q0 9-15 17Q2 27 2 18V7Z" fill="#49e3bd"/><g fill="none" stroke="#0a2035" stroke-width="2.2"><ellipse cx="17" cy="11" rx="7" ry="2.7"/><path d="M10 11v10c0 4 14 4 14 0V11M10 16c0 4 14 4 14 0"/></g></svg>VP-LAB</div>
 <nav><button data-tab="all">통합 점검</button><button data-tab="sec">보안</button><button data-tab="ops">DB 운영</button><button data-tab="diff">전후 비교</button></nav>
 <span class="local"><i></i> 오프라인 분석</span>
 </div></header>
@@ -118,7 +118,7 @@ dialog input{display:block;width:100%;margin-top:6px;font-size:12px}
 </div>
 <aside id="detail"></aside>
 </section>
-<footer>JANG DB Guard &nbsp; / &nbsp; v0.1.0 <span>정책 기반 점검 · 실시간 DB 접속 없음</span></footer>
+<footer>VP-LAB &nbsp; / &nbsp; v0.1.0 <span>정책 기반 점검 · 실시간 DB 접속 없음</span></footer>
 </main>
 <dialog id="upload"><form method="dialog"><button aria-label="닫기" class="close">×</button></form>
 <h2>데이터 불러오기</h2>
@@ -494,7 +494,7 @@ el('rows').onclick=e=>{const b=e.target.closest('[data-row]');if(b){selectRow(+b
 el('asset').onchange=render;el('query').oninput=render;
 el('reset').onclick=()=>loadData(demo,review,'DEMO');
 el('report').onclick=()=>{
-  save('guard-report.json',JSON.stringify({source:mode,version:'0.1.0',exportedAt:new Date().toISOString(),
+  save('VP-LAB-report.json',JSON.stringify({source:mode,version:'0.1.0',exportedAt:new Date().toISOString(),
     results:data.map(r=>({...r,title:label(r),condition:conditions[r.id]})),changes:old&&mode!=='DEMO'?compare(old,data):null},null,2));
   el('message').textContent='전체 자산의 보고서를 생성했습니다. 공유 전 별칭과 근거 값을 확인하세요.';
 };
